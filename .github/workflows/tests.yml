@@ -1,0 +1,43 @@
+name: CPU workflow tests
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: FFmpeg ${{ matrix.series }} on ${{ matrix.os }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: Ubuntu 24.04
+            series: '6.1'
+            image: ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+          - os: Debian 13
+            series: '7.1'
+            image: debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+    container:
+      image: ${{ matrix.image }}
+    env:
+      LANG: C.UTF-8
+      EXPECTED_SERIES: ${{ matrix.series }}
+    steps:
+      - name: Install distribution packages
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends ca-certificates git python3 ffmpeg fonts-dejavu-core
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check tool versions
+        run: |
+          python3 --version
+          for tool in ffmpeg ffprobe; do
+            "$tool" -version | sed -n '1p' | grep -F "$tool version $EXPECTED_SERIES."
+          done
+      - name: Verify state transitions and real media
+        run: python3 -m unittest discover -s tests -v

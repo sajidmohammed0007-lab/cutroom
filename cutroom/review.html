@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; style-src 'unsafe-inline'">
+<title>Cutroom · Job $job · $state</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162536;--muted:#576677;--line:#dce2e5;--accent:#006e63;--soft:#d8f5ec}
+body{margin:0;color:var(--ink);background:#f1f4f5;font:15px/1.45 "DejaVu Sans",sans-serif}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,main{max-width:1040px;width:91%;margin:auto}
+nav,.brand,.row,.badge{display:flex;align-items:center;gap:12px}
+nav{height:72px;justify-content:space-between;font-size:13px;color:var(--muted)}
+.brand{font-size:21px;font-weight:bold;letter-spacing:-1px;color:var(--ink)}
+mark{display:flex;align-items:center;justify-content:center;background:var(--ink);height:34px;width:34px;border-radius:10px;gap:3px}
+mark i{width:4px;height:17px;background:#7aedd0;transform:skew(-16deg);border-radius:1px}
+mark i:nth-child(2){height:11px;background:#fff}
+main{margin:34px auto 50px;display:grid;grid-template-columns:340px 1fr;gap:28px}
+section,figure{margin:0;border-radius:20px;background:white;border:1px solid var(--line)}
+figure{align-self:start;background:#192c3d;padding:22px 28px;color:white;border:0}
+figure .row{justify-content:space-between;color:#cddeec;font-size:13px;margin-bottom:15px}
+video,.empty{display:block;border-radius:9px;aspect-ratio:9/16;background:#0d1626;width:100%}
+.empty{display:grid;place-content:center}
+section{padding:32px 38px;min-width:0}
+small,dt{font:bold 11px/1.45 "DejaVu Sans Mono",monospace;text-transform:uppercase;letter-spacing:1.35px;color:var(--muted)}
+h1{font-size:38px;line-height:1.18;letter-spacing:-1.5px;margin:9px 0}
+.row{justify-content:space-between;flex-wrap:wrap}
+.badge{border-radius:20px;font-size:13px;font-weight:bold;padding:8px 15px;background:var(--soft);color:var(--accent);gap:8px}
+.badge:before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}
+.awaiting_review{--accent:#92420e;--soft:#ffebd5}
+.failed,.rejected{--accent:#9d303a;--soft:#fce4e5}
+p{font-size:14px;line-height:1.6;color:var(--muted);margin:5px 0}
+dl{display:grid;grid-template-columns:repeat(3,1fr);background:#f3f6f7;border-radius:12px;margin:24px 0;padding:17px 20px;gap:12px}
+dd{margin:4px 0 0;font-size:15px;font-weight:bold}
+h2{font-size:18px;letter-spacing:-.4px;margin:0}
+ol{list-style:none;margin:18px 0 0;padding:0;counter-reset:event}
+.exported li{padding-bottom:10px}.exported li:last-child{padding-bottom:0}li{position:relative;padding:0 0 17px 44px;counter-increment:event}
+li:before{content:counter(event,decimal-leading-zero);position:absolute;left:0;top:1px;
+width:30px;height:30px;display:grid;place-items:center;background:#e9eff2;border-radius:50%;font:bold 12px monospace}
+li:not(:last-child):after{content:"";position:absolute;background:var(--line);width:1px;top:33px;bottom:1px;left:15px}
+li:last-child{padding-bottom:0;color:var(--accent)}
+li:last-child:before{color:var(--accent);background:var(--soft)}
+li span{display:block;font-size:13px;margin-top:2px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:15px;margin-top:23px;color:var(--muted);font-size:13px}
+@media(max-width:880px){main{grid-template-columns: minmax(210px,30%) 1fr;gap:16px}figure{padding:16px;align-self:start}section{padding:22px}dl{padding:13px}dd{font-size:13px}}
+@media(max-width:670px){main{display:flex;flex-direction:column;margin-top:18px}figure{width:100%}video,.empty{max-width:230px;margin:auto}section{padding:20px}.row{gap:8px}dd{font-size:12px}dt{font-size:10px}nav{height:60px;font-size:11px}dl{gap:5px;grid-template-columns:1.2fr 1fr .8fr}}
+</style>
+<body class="$style">
+<header><nav><div class="brand"><mark><i></i><i></i><i></i></mark> Cutroom</div>Offline snapshot</nav></header>
+<main>
+<figure><div class="row"><strong>$clip</strong><span>$length</span></div>$player</figure>
+<section>
+<small>Job $job &nbsp; / &nbsp; Synthetic sample</small>
+<div class="row"><h1>Orbit</h1><div class="badge">$state</div></div>
+<p>$tip</p>
+<dl>
+<div><dt>Format</dt><dd>360 × 640</dd></div>
+<div><dt>Frame rate</dt><dd>24 fps</dd></div>
+<div><dt>Audio</dt><dd>Silent</dd></div>
+</dl>
+<h2>Job timeline</h2>
+<ol>$events</ol>
+<footer>Selection is simulated. FFmpeg renders the video locally.</footer>
+</section>
+</main>
+</body>
+</html>
