@@ -1,0 +1,16 @@
+.cutroom/
+__pycache__/
+*.py[cod]
+.venv/
+*.mp4
+*.mov
+*.sqlite*
+*.db
+*.log
+.env*
+*.pem
+*.key
+*.tfstate*
+*.tfplan
+.terraform/
+.DS_Store
